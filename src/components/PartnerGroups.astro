@@ -1,0 +1,48 @@
+---
+/**
+ * Renders partners split into labelled groups (Startup Partners, Institutional
+ * Partners, Friends). Shared by the home and sponsors pages so the group names
+ * and order always match. Each partner picks its group via `group` in
+ * frontmatter; empty groups are skipped, and partners keep the order given.
+ */
+import type { CollectionEntry } from 'astro:content';
+import PartnerCard from './PartnerCard.astro';
+
+interface Props {
+  partners: CollectionEntry<'partners'>[];
+  /** Show each partner's longer `description` when it has one. */
+  showDescriptions?: boolean;
+}
+
+const { partners, showDescriptions = false } = Astro.props;
+
+const GROUPS = [
+  { key: 'startup', label: 'Startup Partners' },
+  { key: 'institutional', label: 'Institutional Partners' },
+  { key: 'friend', label: 'Friends' },
+] as const;
+
+const groups = GROUPS.map((group) => ({
+  ...group,
+  partners: partners.filter((partner) => partner.data.group === group.key),
+})).filter((group) => group.partners.length > 0);
+---
+
+{
+  groups.map((group) => (
+    <section class="partner-group" data-testid={`partner-group-${group.key}`}>
+      <h3 class="home-panel-eyebrow">{group.label}</h3>
+      <div class="grid grid-3">
+        {group.partners.map((partner) => (
+          <PartnerCard
+            name={partner.data.name}
+            tagline={partner.data.tagline}
+            url={partner.data.url}
+            logo={partner.data.logo}
+            description={showDescriptions ? partner.data.description : undefined}
+          />
+        ))}
+      </div>
+    </section>
+  ))
+}

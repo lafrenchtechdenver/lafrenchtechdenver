@@ -43,9 +43,15 @@ const partnersCollection = defineCollection({
     z.object({
       name: z.string().min(1),
       tagline: z.string().min(1),
+      // Optional longer blurb. When set, the sponsors page renders the partner full-width.
+      description: z.string().min(1).optional(),
+      // Optional pin: partners with an `order` come first on the sponsors page.
+      order: z.number().int().positive().optional(),
       url: z.string().url(),
       logo: image(),
       featuredOn: z.array(z.enum(['home', 'sponsors'])).min(1),
+      // Which group the partner is listed under (see PartnerGroups.astro).
+      group: z.enum(['startup', 'institutional', 'friend']).default('friend'),
     }),
 });
 

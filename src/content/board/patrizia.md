@@ -1,6 +1,6 @@
 ---
-name: Patrizia Marzialli
-role: Board Member — COO & Founding Partner, Ridiculous Engineering
+name: Patrizia Marziali
+role: Secretary · COO & Founding Partner, Ridiculous Engineering
 order: 3
 photo: ../../assets/board/patrizia.jpeg
 grayscale: true

@@ -321,7 +321,7 @@
   /* ---- Skip-to-content link (a11y baseline) ----------------------------- */
   .skip-link {
     position: absolute;
-    top: -40px;
+    top: -60px;
     left: 8px;
     z-index: 100;
     padding: 8px 16px;
@@ -894,12 +894,20 @@
   .home-partners h2 {
     margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
   }
+  .partner-group + .partner-group {
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+    padding-top: clamp(1.5rem, 4vw, 2.5rem);
+    border-top: 1px solid rgb(var(--border));
+  }
+  .partner-group .home-panel-eyebrow {
+    margin-bottom: 18px;
+  }
 
-  /* Companies & Sponsors — Friends block: room under title + before partner grid */
+  /* Companies & Sponsors — partners block: room under title + before the first group */
   .sponsors-friends-card h2 {
     margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
   }
-  .sponsors-friends-card .grid {
+  .sponsors-friends-card > p + .partner-group {
     margin-top: clamp(1.5rem, 4vw, 2.5rem);
   }
 
@@ -999,6 +1007,10 @@
   [data-theme='dark'] .partner > a:hover {
     box-shadow: 0 14px 40px rgb(0 0 0 / 0.35);
   }
+  /* Keep every logo box at full size, however long the name or tagline is. */
+  .partner picture {
+    flex-shrink: 0;
+  }
   .partner img {
     width: 120px;
     height: 120px;
@@ -1007,6 +1019,14 @@
     border: 1px solid rgb(var(--border));
     background: rgb(var(--card));
     padding: 10px;
+  }
+  /* Partner with a `description`: spans the grid, blurb below the logo row. */
+  .partner-featured {
+    grid-column: 1 / -1;
+    flex-direction: column;
+  }
+  .partner-description {
+    margin: 0;
   }
   .partner h4 {
     margin: 0;

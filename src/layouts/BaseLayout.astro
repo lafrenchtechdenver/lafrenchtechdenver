@@ -52,7 +52,7 @@ const currentPath = Astro.url.pathname;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -90,10 +90,10 @@ const currentPath = Astro.url.pathname;
     <script is:inline>
       (function () {
         try {
-          const theme = localStorage.getItem('theme') || 'light';
+          const theme = localStorage.getItem('theme') || 'dark';
           document.documentElement.setAttribute('data-theme', theme);
         } catch {
-          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.setAttribute('data-theme', 'dark');
         }
       })();
     </script>

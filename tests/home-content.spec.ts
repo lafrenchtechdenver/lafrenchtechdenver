@@ -8,7 +8,7 @@ import { expect, test } from '@playwright/test';
  * 2. "What is La French Tech Denver" section.
  * 3. Google Form "Become a Member" CTA with correct URL.
  * 4. All 4 KPI cards (13 Companies, 262 People, 5 Nationalities, 33% Women).
- * 5. All 6 Friends & Partners cards each with an image and an outbound link.
+ * 5. All 9 Friends & Partners cards each with an image and an outbound link.
  */
 
 const MEMBERSHIP_FORM_URL =
@@ -22,6 +22,9 @@ const EXPECTED_KPIS: Array<{ value: string; label: string }> = [
 ];
 
 const EXPECTED_PARTNERS: Array<{ name: string; href: string }> = [
+  { name: 'Ember', href: 'https://ember.do' },
+  { name: 'RMFACC', href: 'https://rmfacc.org' },
+  { name: 'Alliance Française de Denver', href: 'https://www.afdenver.org' },
   { name: 'Superteam', href: 'https://superteam.ca' },
   { name: 'Modelcode.ai', href: 'https://modelcode.ai' },
   { name: 'Mad Science of Colorado', href: 'https://colorado.madscience.org' },
@@ -79,10 +82,10 @@ test.describe('Home Page Content', () => {
     await expect(page.getByRole('heading', { name: 'Friends & Partners' })).toBeVisible();
   });
 
-  test('all 6 partner cards are rendered', async ({ page }) => {
+  test('all 9 partner cards are rendered', async ({ page }) => {
     await page.goto('/');
     const partners = page.locator('.partner');
-    await expect(partners).toHaveCount(6);
+    await expect(partners).toHaveCount(9);
   });
 
   for (const partner of EXPECTED_PARTNERS) {

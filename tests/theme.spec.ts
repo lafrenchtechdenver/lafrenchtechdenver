@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
  * theme.spec.ts — Light/dark theme toggle and persistence.
  *
  * Verifies:
- * 1. Default theme on fresh load is "light".
+ * 1. Default theme on fresh load is "dark".
  * 2. Clicking #theme-toggle flips document.documentElement.dataset.theme from
  *    "light" to "dark" and back.
  * 3. The chosen theme is persisted in localStorage under the key "theme".
@@ -13,19 +13,19 @@ import { expect, test } from '@playwright/test';
  */
 
 test.describe('Theme Toggle', () => {
-  test('default theme is light on first load', async ({ page }) => {
+  test('default theme is dark on first load', async ({ page }) => {
     // Clear any stored theme from previous tests.
     await page.goto('/');
     await page.evaluate(() => localStorage.removeItem('theme'));
     await page.reload();
 
     const theme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
-    expect(theme).toBe('light');
+    expect(theme).toBe('dark');
   });
 
   test('clicking #theme-toggle switches to dark mode', async ({ page }) => {
     await page.goto('/');
-    await page.evaluate(() => localStorage.removeItem('theme'));
+    await page.evaluate(() => localStorage.setItem('theme', 'light'));
     await page.reload();
 
     await page.click('#theme-toggle');
@@ -36,7 +36,7 @@ test.describe('Theme Toggle', () => {
 
   test('clicking #theme-toggle twice returns to light mode', async ({ page }) => {
     await page.goto('/');
-    await page.evaluate(() => localStorage.removeItem('theme'));
+    await page.evaluate(() => localStorage.setItem('theme', 'light'));
     await page.reload();
 
     await page.click('#theme-toggle');
@@ -48,7 +48,7 @@ test.describe('Theme Toggle', () => {
 
   test('theme is stored in localStorage after toggle', async ({ page }) => {
     await page.goto('/');
-    await page.evaluate(() => localStorage.removeItem('theme'));
+    await page.evaluate(() => localStorage.setItem('theme', 'light'));
     await page.reload();
 
     await page.click('#theme-toggle');
@@ -59,7 +59,7 @@ test.describe('Theme Toggle', () => {
 
   test('dark theme persists after page reload', async ({ page }) => {
     await page.goto('/');
-    await page.evaluate(() => localStorage.removeItem('theme'));
+    await page.evaluate(() => localStorage.setItem('theme', 'light'));
     await page.reload();
 
     // Set to dark.

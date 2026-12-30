@@ -1,20 +1,20 @@
 ---
 /**
  * Home page — hero, "What is La French Tech Denver" + Google Form CTA,
- * 4 KPI cards, and 6 home-featured Friends & Partners.
+ * 4 KPI cards, and the home-featured Friends & Partners.
  *
  * Milestone 3 replaces the inline `kpis` and `partners` arrays from Milestone 1
  * with `getCollection(...)` calls against the new content collections, and
  * pulls the membership form URL from the `site` data collection so the URL
  * lives in exactly one file (`src/content/site/social.json`) rather than being
  * hard-coded on the page. Each KPI/partner is rendered through its dedicated
- * component (`KpiCard.astro`, `PartnerCard.astro`).
+ * component (`KpiCard.astro`, `PartnerGroups.astro`).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection, getEntry } from 'astro:content';
 import Hero from '../components/Hero.astro';
 import KpiCard from '../components/KpiCard.astro';
-import PartnerCard from '../components/PartnerCard.astro';
+import PartnerGroups from '../components/PartnerGroups.astro';
 
 // KPIs: 4 separate entries under `src/content/kpis/*.json`. Sort by the
 // `order` field so the displayed sequence is deterministic regardless of
@@ -24,9 +24,10 @@ const kpis = (await getCollection('kpis')).sort((a, b) => a.data.order - b.data.
 // Partners flagged for the home page via `featuredOn: ['home', ...]` in
 // frontmatter. The same collection drives the sponsor grid on
 // `/companies-sponsors.html` (Milestone 4) — single source of truth.
-const homePartners = await getCollection('partners', (entry) =>
-  entry.data.featuredOn.includes('home'),
-);
+// Sorted by name so the order is the same on every machine.
+const homePartners = (
+  await getCollection('partners', (entry) => entry.data.featuredOn.includes('home'))
+).sort((a, b) => a.data.name.localeCompare(b.data.name));
 
 const siteEntry = await getEntry('site', 'social');
 if (!siteEntry) {
@@ -51,8 +52,8 @@ const membershipFormUrl = siteEntry.data.membershipFormUrl;
         <h2>What is La French Tech Denver</h2>
         <p>
           French Tech Community Denver connects founders, tech talent, VCs, corporates and public
-          partners between France and Colorado — to accelerate growth with a focus on positive
-          social and environmental impact.
+          partners between France and Colorado to accelerate growth with a focus on positive social
+          and environmental impact.
         </p>
       </article>
 
@@ -77,18 +78,7 @@ const membershipFormUrl = siteEntry.data.membershipFormUrl;
 
       <div class="card home-partners">
         <h2>Friends & Partners</h2>
-        <div class="grid grid-3">
-          {
-            homePartners.map((partner) => (
-              <PartnerCard
-                name={partner.data.name}
-                tagline={partner.data.tagline}
-                url={partner.data.url}
-                logo={partner.data.logo}
-              />
-            ))
-          }
-        </div>
+        <PartnerGroups partners={homePartners} />
       </div>
     </div>
   </div>
