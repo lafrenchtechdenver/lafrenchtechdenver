@@ -22,21 +22,33 @@ const EXPECTED_HOME_PARTNERS = [
   'Ridiculous Engineering',
   'Einride',
   'Extern',
+  'Ember',
+  'RMFACC',
+  'Alliance Française de Denver',
 ];
 
 const EXPECTED_BOARD_MEMBERS = [
   'Ben Bouteille',
   'Baptiste Le Poittevin',
-  'Patrizia Marzialli',
+  'Patrizia Marziali',
   'Sandrine Vohra',
-  'Arthur Rio',
   'Clémence Viot',
-  'Elina Hakobyan Roetynck',
+  'Emilie Wigneron',
+  'Jesus Vergara Cortes',
 ];
 
 const EXPECTED_KPI_VALUES = ['13', '262', '5', '33%'];
 
-const EXPECTED_SPONSOR_PARTNERS = ['Techstars', 'Finmark'];
+const EXPECTED_SPONSOR_PARTNERS = [
+  'Ember',
+  'Alliance Française de Denver',
+  'RMFACC',
+  'Finmark',
+  'Techstars',
+];
+
+// The others are featured on both pages; these appear on the sponsors page only.
+const SPONSOR_ONLY_PARTNERS = ['Finmark', 'Techstars'];
 
 test.describe('Content collections render correctly', () => {
   test('home page shows the four KPI cards', async ({ page }) => {
@@ -49,7 +61,7 @@ test.describe('Content collections render correctly', () => {
     }
   });
 
-  test('home page shows the six home-featured partners', async ({ page }) => {
+  test('home page shows the nine home-featured partners', async ({ page }) => {
     await page.goto('/');
     const cards = page.locator('[data-testid="partner-card"]');
     await expect(cards).toHaveCount(EXPECTED_HOME_PARTNERS.length);
@@ -59,11 +71,26 @@ test.describe('Content collections render correctly', () => {
     }
   });
 
+  test('home page groups partners in order: startup, institutional, friends', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.partner-group h3')).toHaveText([
+      'Startup Partners',
+      'Institutional Partners',
+      'Friends',
+    ]);
+    await expect(page.locator('[data-testid="partner-group-startup"] h4')).toHaveText(['Ember']);
+    await expect(page.locator('[data-testid="partner-group-institutional"] h4')).toHaveText([
+      'Alliance Française de Denver',
+      'RMFACC',
+    ]);
+    await expect(page.locator('[data-testid="partner-group-friend"] h4')).toHaveCount(6);
+  });
+
   test('home page does NOT include sponsor-only partners', async ({ page }) => {
-    // Sanity-check the `featuredOn` filter: Techstars and Finmark are tagged
+    // Sanity-check the `featuredOn` filter: these partners are tagged
     // `['sponsors']` only — they must not bleed onto the home page.
     await page.goto('/');
-    for (const name of EXPECTED_SPONSOR_PARTNERS) {
+    for (const name of SPONSOR_ONLY_PARTNERS) {
       await expect(page.locator('[data-testid="partner-card"]', { hasText: name })).toHaveCount(0);
     }
   });
@@ -90,13 +117,21 @@ test.describe('Content collections render correctly', () => {
 
   // Milestone 4 promotes /companies-sponsors.html from a placeholder to a
   // real, content-driven page; the sponsor PartnerCards now render.
-  test('companies-sponsors page shows the two sponsor partners', async ({ page }) => {
+  test('companies-sponsors page shows the sponsor partners in order, Ember first', async ({
+    page,
+  }) => {
     await page.goto('/companies-sponsors.html');
     const cards = page.locator('[data-testid="partner-card"]');
     await expect(cards).toHaveCount(EXPECTED_SPONSOR_PARTNERS.length);
 
-    for (const name of EXPECTED_SPONSOR_PARTNERS) {
-      await expect(page.locator('[data-testid="partner-card"]', { hasText: name })).toHaveCount(1);
+    for (let i = 0; i < EXPECTED_SPONSOR_PARTNERS.length; i += 1) {
+      await expect(cards.nth(i).locator('h4')).toHaveText(EXPECTED_SPONSOR_PARTNERS[i]);
     }
+    await expect(page.locator('.partner-group h3')).toHaveText([
+      'Startup Partners',
+      'Institutional Partners',
+      'Friends',
+    ]);
+    await expect(cards.first()).toContainText('help founders avoid preventable mistakes');
   });
 });

@@ -48,8 +48,11 @@ const ALL_PAGES: PageScan[] = [
 ];
 
 test.describe('Accessibility (axe-core)', () => {
-  for (const scan of ALL_PAGES) {
-    test(`no critical or serious axe violations on ${scan.url}`, async ({ page }) => {
+  for (const { scan, theme } of ALL_PAGES.flatMap((scan) =>
+    ['dark', 'light'].map((theme) => ({ scan, theme })),
+  )) {
+    test(`no critical or serious axe violations on ${scan.url} (${theme})`, async ({ page }) => {
+      await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
       await page.goto(scan.url);
 
       let builder = new AxeBuilder({ page })
@@ -69,7 +72,7 @@ test.describe('Accessibility (axe-core)', () => {
       );
 
       // Surface a readable diff if anything fails.
-      expect.soft(blocking, `axe violations on ${scan.url}`).toEqual([]);
+      expect.soft(blocking, `axe violations on ${scan.url} (${theme})`).toEqual([]);
       expect(blocking).toEqual([]);
     });
   }

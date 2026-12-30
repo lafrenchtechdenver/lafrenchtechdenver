@@ -25,12 +25,14 @@ interface Props {
   tagline: string;
   url: string;
   logo: ImageMetadata;
+  /** Optional longer blurb, rendered full-width below the logo row. */
+  description?: string;
 }
 
-const { name, tagline, url, logo } = Astro.props;
+const { name, tagline, url, logo, description } = Astro.props;
 ---
 
-<div class="partner" data-testid="partner-card">
+<div class:list={['partner', { 'partner-featured': description }]} data-testid="partner-card">
   <a href={url} target="_blank" rel="noopener">
     <Picture
       src={logo}
@@ -48,4 +50,5 @@ const { name, tagline, url, logo } = Astro.props;
       <div class="note">{tagline}</div>
     </div>
   </a>
+  {description && <p class="partner-description">{description}</p>}
 </div>

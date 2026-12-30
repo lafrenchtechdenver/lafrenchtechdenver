@@ -31,7 +31,7 @@ const ALL_PAGES = [
 test.describe('Theme toggle glyph', () => {
   test('glyph is ◐ in light mode', async ({ page }) => {
     await page.goto('/');
-    await page.evaluate(() => localStorage.removeItem('theme'));
+    await page.evaluate(() => localStorage.setItem('theme', 'light'));
     await page.reload();
 
     const glyph = await page.evaluate(() =>
@@ -42,7 +42,7 @@ test.describe('Theme toggle glyph', () => {
 
   test('glyph changes to ◑ after switching to dark mode', async ({ page }) => {
     await page.goto('/');
-    await page.evaluate(() => localStorage.removeItem('theme'));
+    await page.evaluate(() => localStorage.setItem('theme', 'light'));
     await page.reload();
 
     await page.click('#theme-toggle');
@@ -55,7 +55,7 @@ test.describe('Theme toggle glyph', () => {
 
   test('glyph reverts to ◐ after switching back to light mode', async ({ page }) => {
     await page.goto('/');
-    await page.evaluate(() => localStorage.removeItem('theme'));
+    await page.evaluate(() => localStorage.setItem('theme', 'light'));
     await page.reload();
 
     // Go dark then back to light.
@@ -205,7 +205,7 @@ test.describe('Design tokens', () => {
     page,
   }) => {
     await page.goto('/');
-    await page.evaluate(() => localStorage.removeItem('theme'));
+    await page.evaluate(() => localStorage.setItem('theme', 'light'));
     await page.reload();
 
     const primaryChannel = await page.evaluate(() =>
@@ -233,7 +233,7 @@ test.describe('Design tokens', () => {
     page,
   }) => {
     await page.goto('/');
-    await page.evaluate(() => localStorage.removeItem('theme'));
+    await page.evaluate(() => localStorage.setItem('theme', 'light'));
     await page.reload();
 
     const accentChannel = await page.evaluate(() =>
