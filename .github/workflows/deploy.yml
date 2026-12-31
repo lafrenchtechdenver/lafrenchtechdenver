@@ -27,13 +27,16 @@ concurrency:
 permissions:
   contents: read
 
+# Runners are pinned to Ubuntu 24.04: Playwright 1.59 cannot install Chromium
+# on 26.04, which `ubuntu-latest` now points to. Upgrade Playwright before
+# moving this forward.
 jobs:
   # ────────────────────────────────────────────────────────────────────────
   # 1. lint — Astro typecheck + ESLint + Prettier
   # ────────────────────────────────────────────────────────────────────────
   lint:
     name: Lint & typecheck
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -75,7 +78,7 @@ jobs:
   # ────────────────────────────────────────────────────────────────────────
   test:
     name: Playwright E2E
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -122,7 +125,7 @@ jobs:
   # ────────────────────────────────────────────────────────────────────────
   build:
     name: Build & Lighthouse
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [lint, test]
     steps:
       - name: Checkout
@@ -200,7 +203,7 @@ jobs:
     name: Deploy to GitHub Pages
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       pages: write
